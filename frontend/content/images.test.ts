@@ -16,7 +16,7 @@ type LabelledRef = [label: string, ref: ImageRef];
  *  a 3:4 frame. */
 const portraitRefs: LabelledRef[] = [
   ['site.hero.photo', siteContent.hero.photo],
-  ['site.comments.photo', siteContent.comments.photo],
+  ['site.chat.avatar', siteContent.chat.avatar],
 ];
 
 /** Diagrams: landscape, because the project grid gives the image the wide

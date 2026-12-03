@@ -60,10 +60,17 @@ export const siteContent: SiteContent = {
     ],
   },
 
-  comments: {
-    heading: 'Comments',
-    photo: { ...PLACEHOLDER_PORTRAIT, alt: 'Placeholder secondary photograph' },
-    message:
-      'Comments are not live yet. A later version backs this section with a real API so visitors can leave a note.',
+  chat: {
+    heading: 'Interview me',
+    intro: 'Ask about my background, projects, or how I work. An AI answers from my own notes.',
+    avatar: { ...PLACEHOLDER_PORTRAIT, alt: 'Placeholder chat avatar' },
+    greeting: "Hi, I'm Sagar's assistant. What would you like to know about him?",
+    suggestions: [
+      'What kind of work does Sagar do?',
+      'How does he approach a new problem?',
+      'What has he built with AWS?',
+    ],
+    disclaimer: 'Answers are AI-generated and can be wrong.',
+    offline: 'The chat is not connected yet. Check back soon.',
   },
 };

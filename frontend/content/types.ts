@@ -42,10 +42,20 @@ export type SiteContent = {
     photo: ImageRef;
     body: string[];
   };
-  comments: {
+  chat: {
     heading: string;
-    photo: ImageRef;
-    message: string;
+    intro: string;
+    /** Shown beside the conversation. Phase 2 replaces it with the
+     *  talking-head avatar, so it keeps the portrait frame. */
+    avatar: ImageRef;
+    /** The assistant's opening line, shown before anyone types. */
+    greeting: string;
+    /** One-tap starter questions, shown until the first message is sent. */
+    suggestions: string[];
+    /** Shown under the input: answers are generated, so say so. */
+    disclaimer: string;
+    /** Shown instead of a working input when no API URL was set at build. */
+    offline: string;
   };
 };
 

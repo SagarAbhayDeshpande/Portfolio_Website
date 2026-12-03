@@ -21,17 +21,15 @@ test.describe('portfolio site, served from the static export', () => {
     await expect(page.locator('#hero img').first()).toBeVisible();
   });
 
-  test('shows the comments placeholder with no form', async ({ page }) => {
+  test('shows the chat with its input and conversation log', async ({ page }) => {
+    // The export may be built with or without NEXT_PUBLIC_CHAT_API_URL, so
+    // this checks structure only, never a live round trip.
     await page.goto('/');
 
-    const comments = page.locator('#comments');
-    await expect(comments).toBeAttached();
-    await expect(comments.getByText('Coming soon')).toBeAttached();
-    await expect(
-      comments.locator(
-        'form, input, textarea, select, iframe, button, [contenteditable], [role="button"], [role="textbox"]',
-      ),
-    ).toHaveCount(0);
+    const chat = page.locator('#chat');
+    await expect(chat).toBeVisible();
+    await expect(chat.getByRole('log', { name: 'Conversation' })).toBeVisible();
+    await expect(chat.getByRole('textbox', { name: 'Your question' })).toBeVisible();
   });
 
   test('serves a 404 page in the export', async ({ page }) => {

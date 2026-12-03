@@ -19,10 +19,27 @@ html {
   color-scheme: dark;
 }
 
+/* No background on body: it would paint over the fixed image layer below.
+   html keeps --color-ink as the fallback while the image loads. */
 body {
-  background-color: var(--color-ink);
   color: var(--color-text);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Site-wide background image. A fixed layer rather than
+   background-attachment: fixed, which iOS Safari ignores. The dark
+   gradient keeps muted text readable over the bright top of the photo. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgb(16 16 17 / 0.55), rgb(16 16 17 / 0.75)),
+    url('/images/background.jpg');
+  background-size: cover;
+  background-position: center top;
+  pointer-events: none;
 }
 
 /* Focus is always visible, and always on the accent. */
