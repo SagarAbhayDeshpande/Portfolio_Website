@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { Shantell_Sans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import { siteContent } from '@/content/site';
 import './globals.css';
 
-const shantellSans = Shantell_Sans({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-shantell-sans',
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -39,7 +39,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={shantellSans.variable}>
+    <html lang="en" className={inter.variable}>
       <body className="font-sans">
         {children}
         <script
