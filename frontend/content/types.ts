@@ -66,13 +66,63 @@ export type WorkflowBlock =
   | { kind: 'steps'; items: string[] }
   | { kind: 'note'; text: string };
 
+/** A box at the overview zoom level. Its components appear inside it once the
+ *  viewer zooms in. Coordinates are canvas units, not pixels. */
+export type DiagramGroup = {
+  id: string;
+  label: string;
+  /** One short line under the label at overview zoom. */
+  summary: string;
+  /** Top-left corner and size. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** Not built yet: drawn dashed and badged "Planned". */
+  planned?: boolean;
+};
+
+/** A box inside a group, shown once zoomed in. Every component is the same
+ *  size: COMPONENT_WIDTH x COMPONENT_HEIGHT in lib/diagram.ts. */
+export type DiagramComponent = {
+  id: string;
+  /** The id of the group it sits inside. */
+  group: string;
+  label: string;
+  /** A few words under the label, e.g. "CDN". */
+  caption: string;
+  /** Shown in the details panel when the component is selected. */
+  detail: string;
+  /** Top-left corner, relative to its group's top-left. */
+  x: number;
+  y: number;
+};
+
+/** An arrow. Between two groups it shows at overview zoom; between two
+ *  components it shows once zoomed in. It never joins a group to a component. */
+export type DiagramEdge = {
+  from: string;
+  to: string;
+  label?: string;
+  /** Moving dashes: marks the path a request takes. */
+  flow?: boolean;
+};
+
+export type ArchitectureDiagram = {
+  /** Shown under the diagram, and its accessible description. */
+  caption: string;
+  groups: DiagramGroup[];
+  components: DiagramComponent[];
+  edges: DiagramEdge[];
+};
+
 export type WorkflowProject = {
   /** Anchor id and React key — /workflow/#slug. Lowercase, digits, hyphens. */
   slug: string;
   /** The panel's title: the project name. */
   name: string;
-  /** The diagram or gif. Landscape, unlike the site's portrait photos. */
-  image: ImageRef;
+  /** The interactive architecture diagram. */
+  diagram: ArchitectureDiagram;
   body: WorkflowBlock[];
 };
 

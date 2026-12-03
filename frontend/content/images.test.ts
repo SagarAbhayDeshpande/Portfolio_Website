@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { siteContent } from './site';
-import { workflowContent } from './workflow';
 import type { ImageRef } from './types';
 import { readImageDimensions } from '@/test/imageDimensions';
 
@@ -19,17 +18,10 @@ const portraitRefs: LabelledRef[] = [
   ['site.chat.avatar', siteContent.chat.avatar],
 ];
 
-/** Diagrams: landscape, because the project grid gives the image the wide
- *  column. A portrait diagram is the mirror-image mistake. */
-const landscapeRefs: LabelledRef[] = workflowContent.projects.map((project) => [
-  `workflow.${project.slug}.image`,
-  project.image,
-]);
-
 /** Images with no orientation rule of their own. */
 const freeformRefs: LabelledRef[] = [['site.identity.logo', siteContent.identity.logo]];
 
-const allRefs: LabelledRef[] = [...portraitRefs, ...landscapeRefs, ...freeformRefs];
+const allRefs: LabelledRef[] = [...portraitRefs, ...freeformRefs];
 
 function publicPathOf(ref: ImageRef): string {
   return join(PUBLIC_DIR, ref.src.replace(/^\//, ''));
@@ -47,7 +39,6 @@ describe('image references', () => {
     // Without this, a collector that silently returned [] would make every
     // it.each below vacuous — zero cases, all green.
     expect(portraitRefs.length, 'no portrait refs collected from content/site.ts').toBeGreaterThan(0);
-    expect(landscapeRefs.length, 'no landscape refs collected from content/workflow.ts').toBeGreaterThan(0);
     expect(freeformRefs.length, 'no freeform refs collected').toBeGreaterThan(0);
   });
 
@@ -87,13 +78,5 @@ describe('image references', () => {
       `${label} is ${ref.width}x${ref.height}. Photos must be taller than wide — ` +
         `the Home layout is built around a 3:4 frame.`,
     ).toBeGreaterThan(ref.width);
-  });
-
-  it.each(landscapeRefs)('%s is landscape', (label, ref) => {
-    expect(
-      ref.width,
-      `${label} is ${ref.width}x${ref.height}. Workflow diagrams must be wider ` +
-        `than tall — the project grid gives the image the wide column.`,
-    ).toBeGreaterThan(ref.height);
   });
 });

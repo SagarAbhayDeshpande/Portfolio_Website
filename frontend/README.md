@@ -1,7 +1,8 @@
 # Portfolio frontend — V1
 
 Static Next.js site with two pages: **Home** (hero + "Interview me" chat) and
-**Workflow** (collapsible project panels). Builds to a plain `out/` directory
+**Workflow** (collapsible project panels, each with an interactive
+architecture diagram). Builds to a plain `out/` directory
 for S3 + CloudFront hosting.
 
 Design specs: `../docs/superpowers/specs/2026-09-10-portfolio-frontend-v1-design.md`
@@ -97,17 +98,34 @@ To go live:
 1. Create `content/projects/<name>.ts` exporting a `WorkflowProject`. Copy
    `portfoliowebsite.ts` as the template.
 2. Import it in `content/projects/index.ts` and append it to `projects`.
-3. Drop the diagram or GIF into `public/images/`. **It must be landscape**, and
-   the declared `width`/`height` must match the file — `content/images.test.ts`
-   reads the real header and fails if they disagree. SVG, PNG, JPEG, and GIF
-   all need no config; `images.unoptimized` is already set, so the file is
-   served byte-for-byte.
+3. Fill in its `diagram` (see below).
 4. Body blocks are `{ kind: 'para' | 'steps' | 'note' }`. Adding a new kind
    means adding its renderer in `components/ui/WorkflowBody.tsx` — the
    exhaustiveness check fails `tsc` until you do.
 
 No component or route changes are needed. The panel, its anchor
 (`/workflow/#<slug>`), and its place on the page all follow from the registry.
+
+### Writing a project's diagram
+
+The diagram is [React Flow](https://reactflow.dev) (`@xyflow/react`), view
+only, with semantic zoom: the overview shows **groups**; zoomed in past
+`DETAIL_RATIO` (1.6x the overview), each group shows its **components**.
+Clicking a group zooms into it; clicking a component shows its `detail` under
+the canvas.
+
+- **Groups** take `x`, `y`, `width`, `height` in canvas units. Mark unbuilt
+  work `planned: true` to draw it dashed.
+- **Components** are all 160 x 60 (`lib/diagram.ts`) and take `x`, `y`
+  relative to their group, starting at least 44 units down to clear the
+  group's label.
+- **Edges** join two groups (shown at the overview) or two components (shown
+  zoomed in), never one of each. `flow: true` animates the request path.
+  Each arrow leaves and enters on the sides facing each other, so place boxes
+  to keep arrows clear of others.
+
+`content/workflow.test.ts` fails on unknown ids, mixed edges, overlapping
+boxes, and components that spill out of their group, naming the culprit.
 
 **Before any real deploy**, change `meta.siteUrl` in `content/site.ts` away
 from its placeholder `https://example.com` — that value is published into the
@@ -117,8 +135,10 @@ JSON-LD, `og:url`, `robots.txt`, and `sitemap.xml`.
 
 - `output: 'export'` in `next.config.ts`. No route handlers, server actions,
   middleware, or ISR — the build will fail.
-- `components/layout/Header.tsx` is the only client component. Everything else
-  renders at build time.
+- The client components are `components/layout/Header.tsx`,
+  `components/sections/Chat.tsx`, and the diagram in `components/ui/`.
+  Everything else renders at build time. The diagram mounts its canvas only
+  once its panel is open, since a closed `<details>` has no size to fit to.
 - E2E tests run against the exported `out/`, not the dev server, so they
   exercise the same files that get deployed.
 

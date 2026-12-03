@@ -1,17 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { WorkflowProject } from '@/content/types';
+import { exampleDiagram } from '@/test/diagramFixture';
 import { ProjectPanel } from './ProjectPanel';
 
 const project: WorkflowProject = {
   slug: 'example-project',
   name: 'Example Project',
-  image: {
-    src: '/images/placeholder-workflow.svg',
-    alt: 'Example workflow diagram',
-    width: 1600,
-    height: 900,
-  },
+  diagram: exampleDiagram,
   body: [{ kind: 'steps', items: ['First step', 'Second step'] }],
 };
 
@@ -46,12 +42,24 @@ describe('ProjectPanel', () => {
     expect(container.querySelector('details')).not.toHaveAttribute('open');
   });
 
-  it('renders the diagram with its alt text and declared dimensions', () => {
+  it('renders the diagram as a figure described by its caption', () => {
     render(<ProjectPanel project={project} />);
 
-    const image = screen.getByAltText('Example workflow diagram');
-    expect(image).toHaveAttribute('width', '1600');
-    expect(image).toHaveAttribute('height', '900');
+    const figure = screen.getByRole('figure');
+    expect(figure).toHaveTextContent('Example architecture.');
+  });
+
+  it('mounts the diagram canvas only once its panel opens', () => {
+    // A canvas laid out inside a closed <details> has no size to fit to.
+    const { container } = render(<ProjectPanel project={project} />);
+    expect(container.querySelector('.react-flow')).toBeNull();
+
+    const details = container.querySelector('details')!;
+    act(() => {
+      details.open = true;
+      fireEvent(details, new Event('toggle'));
+    });
+    expect(container.querySelector('.react-flow')).not.toBeNull();
   });
 
   it('renders the body through, keeping list semantics', () => {

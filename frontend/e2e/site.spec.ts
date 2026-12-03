@@ -65,6 +65,24 @@ test.describe('the workflow page', () => {
     await panel.locator('summary').click();
     await expect(panel).not.toHaveAttribute('open', '');
   });
+
+  test('zooms the diagram into a group and shows a component on select', async ({ page }) => {
+    // Semantic zoom: components exist only once zoomed past the overview.
+    await page.goto('/workflow/');
+
+    const diagram = page.locator('details').first().locator('.react-flow');
+    const group = diagram.locator('.react-flow__node-diagramGroup').first();
+    const component = diagram.locator('.react-flow__node-diagramComponent').first();
+
+    await expect(group).toBeVisible();
+    await expect(component).toHaveCount(0);
+
+    await group.click();
+    await expect(component).toBeVisible();
+
+    await component.click();
+    await expect(page.locator('figure [aria-live="polite"]').first()).not.toContainText('Zoom into a group');
+  });
 });
 
 test.describe('desktop navigation', () => {

@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import type { WorkflowProject } from '@/content/types';
+import { ArchitectureDiagram } from '@/components/ui/ArchitectureDiagram';
 import { WorkflowBody } from '@/components/ui/WorkflowBody';
 
 type ProjectPanelProps = {
@@ -10,10 +10,10 @@ type ProjectPanelProps = {
 
 /** One project, as one native disclosure.
  *
- *  <details> is deliberate: the browser owns the open state, so this needs no
- *  JavaScript, keeps Header as the site's only client component, and gets
- *  keyboard operation, disclosure semantics, and find-in-page expansion for
- *  free. The <h2> sits inside <summary> so the heading outline survives while
+ *  <details> is deliberate: the browser owns the open state, so the panel
+ *  needs no JavaScript of its own, and gets keyboard operation, disclosure
+ *  semantics, and find-in-page expansion for free. Only the diagram inside is
+ *  a client component. The <h2> sits inside <summary> so the heading outline survives while
  *  the summary stays the control. */
 export function ProjectPanel({ project, isFirst = false }: ProjectPanelProps) {
   return (
@@ -39,19 +39,12 @@ export function ProjectPanel({ project, isFirst = false }: ProjectPanelProps) {
         </svg>
       </summary>
 
-      {/* Diagram takes the wider column — the inverse of Home's split, which
-          is sized for a portrait photo. */}
-      <div className="mt-8 grid items-start gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          width={project.image.width}
-          height={project.image.height}
-          priority={isFirst}
-          sizes="(min-width: 768px) 55vw, 100vw"
-          className="mx-auto w-full rounded-sm border border-line md:mx-0"
-        />
-
+      {/* The diagram needs the full width to be legible; the written
+          workflow follows it and doubles as its text alternative. */}
+      <div className="mt-8">
+        <ArchitectureDiagram diagram={project.diagram} title={project.name} />
+      </div>
+      <div className="mt-10 max-w-prose">
         <WorkflowBody blocks={project.body} />
       </div>
     </details>

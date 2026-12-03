@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { workflowContent } from '@/content/workflow';
 import type { WorkflowProject } from '@/content/types';
+import { exampleDiagram } from '@/test/diagramFixture';
 import Workflow from './page';
 
 describe('Workflow page', () => {
@@ -63,23 +64,13 @@ describe('Workflow page — isFirst wiring', () => {
     {
       slug: 'alpha',
       name: 'Alpha',
-      image: {
-        src: '/images/placeholder-workflow.svg',
-        alt: 'Alpha workflow diagram',
-        width: 1600,
-        height: 900,
-      },
+      diagram: exampleDiagram,
       body: [{ kind: 'para', text: 'Alpha summary.' }],
     },
     {
       slug: 'beta',
       name: 'Beta',
-      image: {
-        src: '/images/placeholder-workflow.svg',
-        alt: 'Beta workflow diagram',
-        width: 1600,
-        height: 900,
-      },
+      diagram: exampleDiagram,
       body: [{ kind: 'para', text: 'Beta summary.' }],
     },
   ];

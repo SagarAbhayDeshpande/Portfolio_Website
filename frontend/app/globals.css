@@ -48,6 +48,47 @@ body::before {
   outline-offset: 3px;
 }
 
+/* Architecture diagram (components/ui/ArchitectureDiagram.tsx). React Flow's
+   base.css carries layout only; its colours are set here. */
+.diagram .react-flow__edge-path {
+  stroke: var(--color-muted);
+  stroke-width: 1.5;
+  transition: stroke 200ms, opacity 200ms;
+}
+.diagram .react-flow__edge.is-active .react-flow__edge-path {
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+.diagram .react-flow__edge.is-dimmed {
+  opacity: 0.25;
+}
+.diagram .react-flow__edge-text {
+  fill: var(--color-text);
+  font-size: 11px;
+}
+.diagram .react-flow__edge-textbg {
+  fill: var(--color-ink);
+}
+.diagram .react-flow__node:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+/* On touch screens the diagram doesn't pan or pinch (taps and buttons zoom
+   it), so a finger on it must still scroll the page. React Flow's pane
+   claims every touch by default. */
+.diagram.is-touch .react-flow__pane {
+  touch-action: pan-y pinch-zoom !important;
+}
+.diagram-fade-in {
+  animation: diagram-fade-in 250ms ease-out;
+}
+@keyframes diagram-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
