@@ -4,8 +4,8 @@ import type { ArchitectureDiagram } from '@/content/types';
 export const exampleDiagram: ArchitectureDiagram = {
   caption: 'Example architecture.',
   groups: [
-    { id: 'left', label: 'Left group', summary: 'Left summary', x: 0, y: 0, width: 200, height: 130 },
-    { id: 'right', label: 'Right group', summary: 'Right summary', x: 300, y: 0, width: 200, height: 130 },
+    { id: 'left', label: 'Left group', summary: 'Left summary', detail: 'Left detail.', x: 0, y: 0, width: 200, height: 130 },
+    { id: 'right', label: 'Right group', summary: 'Right summary', detail: 'Right detail.', x: 300, y: 0, width: 200, height: 130 },
   ],
   components: [
     { id: 'a', group: 'left', label: 'Alpha', caption: 'First', detail: 'Alpha detail.', x: 20, y: 50 },

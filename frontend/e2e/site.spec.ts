@@ -66,22 +66,29 @@ test.describe('the workflow page', () => {
     await expect(panel).not.toHaveAttribute('open', '');
   });
 
-  test('zooms the diagram into a group and shows a component on select', async ({ page }) => {
-    // Semantic zoom: components exist only once zoomed past the overview.
+  test('zooms the diagram into a group, and the guide follows the zoom', async ({ page }) => {
+    // Semantic zoom: components exist only once zoomed past the overview, and
+    // the guide beside the canvas swaps its text at each level.
     await page.goto('/workflow/');
 
-    const diagram = page.locator('details').first().locator('.react-flow');
+    const figure = page.locator('details').first().locator('figure');
+    const diagram = figure.locator('.react-flow');
+    const guide = figure.getByRole('complementary', { name: 'Diagram guide' });
     const group = diagram.locator('.react-flow__node-diagramGroup').first();
     const component = diagram.locator('.react-flow__node-diagramComponent').first();
 
     await expect(group).toBeVisible();
     await expect(component).toHaveCount(0);
+    await expect(guide.getByRole('heading', { level: 3 })).toHaveCount(0);
 
+    const groupLabel = (await group.locator('p').first().textContent())!;
     await group.click();
     await expect(component).toBeVisible();
+    await expect(guide.getByRole('heading', { level: 3 })).toHaveText(groupLabel);
 
+    const componentLabel = (await component.locator('p').first().textContent())!;
     await component.click();
-    await expect(page.locator('figure [aria-live="polite"]').first()).not.toContainText('Zoom into a group');
+    await expect(guide.getByRole('heading', { level: 3 })).toHaveText(componentLabel);
   });
 });
 

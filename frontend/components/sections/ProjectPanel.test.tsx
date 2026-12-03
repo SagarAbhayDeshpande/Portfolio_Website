@@ -42,6 +42,15 @@ describe('ProjectPanel', () => {
     expect(container.querySelector('details')).not.toHaveAttribute('open');
   });
 
+  it('opens the diagram guide on the overview', () => {
+    // The guide is in the static HTML, before the canvas ever mounts.
+    render(<ProjectPanel project={project} />);
+
+    const guide = screen.getByRole('complementary', { name: 'Diagram guide' });
+    expect(guide).toHaveTextContent('Overview');
+    expect(guide).toHaveTextContent('Example architecture.');
+  });
+
   it('renders the diagram as a figure described by its caption', () => {
     render(<ProjectPanel project={project} />);
 
@@ -62,7 +71,7 @@ describe('ProjectPanel', () => {
     expect(container.querySelector('.react-flow')).not.toBeNull();
   });
 
-  it('renders the body through, keeping list semantics', () => {
+  it('renders the body in the guide, keeping list semantics', () => {
     const { container } = render(<ProjectPanel project={project} />);
 
     const list = container.querySelector('ol');

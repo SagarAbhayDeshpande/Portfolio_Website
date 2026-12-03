@@ -5,7 +5,7 @@ type WorkflowBodyProps = {
   className?: string;
 };
 
-/** Renders a project's body blocks.
+/** Renders a project's body blocks, sized for the diagram's side panel.
  *
  *  Blocks are keyed by index: their order is their identity, the list is static
  *  at build time, and keying on text would collide the moment two paragraphs
@@ -15,14 +15,14 @@ type WorkflowBodyProps = {
  *  without writing its renderer fails `tsc` rather than rendering nothing. */
 export function WorkflowBody({ blocks, className = '' }: WorkflowBodyProps) {
   return (
-    <div className={`space-y-6 ${className}`}>
+    <div className={`space-y-4 ${className}`}>
       {blocks.map((block, index) => {
         const key = `${block.kind}-${index}`;
 
         switch (block.kind) {
           case 'para':
             return (
-              <p key={key} className="max-w-prose leading-relaxed">
+              <p key={key} className="leading-relaxed">
                 {block.text}
               </p>
             );
@@ -31,7 +31,7 @@ export function WorkflowBody({ blocks, className = '' }: WorkflowBodyProps) {
             return (
               <ol
                 key={key}
-                className="ml-5 max-w-prose list-decimal space-y-2 leading-relaxed marker:text-muted"
+                className="ml-4 list-decimal space-y-1.5 leading-relaxed marker:text-muted"
               >
                 {block.items.map((item, itemIndex) => (
                   <li key={`${key}-${itemIndex}`}>{item}</li>
@@ -43,7 +43,7 @@ export function WorkflowBody({ blocks, className = '' }: WorkflowBodyProps) {
             return (
               <aside
                 key={key}
-                className="max-w-prose border-l-2 border-accent bg-surface py-3 pl-4 text-sm leading-relaxed text-muted"
+                className="border-l-2 border-accent bg-ink/60 py-2 pl-3 text-xs leading-relaxed text-muted"
               >
                 {block.text}
               </aside>

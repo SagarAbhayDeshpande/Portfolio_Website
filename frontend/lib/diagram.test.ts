@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { exampleDiagram } from '@/test/diagramFixture';
-import { kindOf, neighbourhood, overviewBounds, toFlow, type ComponentNode } from './diagram';
+import { groupAt, kindOf, neighbourhood, overviewBounds, toFlow, type ComponentNode } from './diagram';
 
 const byId = <T extends { id: string }>(items: T[], id: string) => items.find((item) => item.id === id)!;
 
@@ -76,6 +76,13 @@ describe('diagram helpers', () => {
     expect(kindOf(exampleDiagram, 'left')).toBe('group');
     expect(kindOf(exampleDiagram, 'a')).toBe('component');
     expect(kindOf(exampleDiagram, 'nope')).toBeNull();
+  });
+
+  it('finds the group under a point, or the nearest one', () => {
+    expect(groupAt(exampleDiagram, 50, 50).id).toBe('left');
+    expect(groupAt(exampleDiagram, 400, 50).id).toBe('right');
+    // In the gap between them, but closer to the right group.
+    expect(groupAt(exampleDiagram, 280, 50).id).toBe('right');
   });
 
   it('finds the neighbours of an id', () => {

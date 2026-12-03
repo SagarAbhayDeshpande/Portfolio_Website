@@ -111,10 +111,19 @@ No component or route changes are needed. The panel, its anchor
 The diagram is [React Flow](https://reactflow.dev) (`@xyflow/react`), view
 only, with semantic zoom: the overview shows **groups**; zoomed in past
 `DETAIL_RATIO` (1.6x the overview), each group shows its **components**.
-Clicking a group zooms into it; clicking a component shows its `detail` under
-the canvas.
+Clicking a group zooms into it; clicking a component selects it.
 
-- **Groups** take `x`, `y`, `width`, `height` in canvas units. Mark unbuilt
+A guide panel sits to the right of the canvas (under it on mobile), and its
+text follows the zoom:
+
+| Where the viewer is | The guide shows |
+|---|---|
+| Overview | the diagram `caption`, then the project's `body` |
+| Zoomed in | the `detail` of the group nearest the canvas centre |
+| A component selected | that component's `detail` and what it connects to |
+
+- **Groups** take `x`, `y`, `width`, `height` in canvas units, a one-line
+  `summary` for the box, and a `detail` paragraph for the guide. Mark unbuilt
   work `planned: true` to draw it dashed.
 - **Components** are all 160 x 60 (`lib/diagram.ts`) and take `x`, `y`
   relative to their group, starting at least 44 units down to clear the

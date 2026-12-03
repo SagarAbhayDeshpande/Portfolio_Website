@@ -73,6 +73,8 @@ export type DiagramGroup = {
   label: string;
   /** One short line under the label at overview zoom. */
   summary: string;
+  /** Shown in the diagram's side panel while this group is zoomed into. */
+  detail: string;
   /** Top-left corner and size. */
   x: number;
   y: number;
@@ -91,7 +93,7 @@ export type DiagramComponent = {
   label: string;
   /** A few words under the label, e.g. "CDN". */
   caption: string;
-  /** Shown in the details panel when the component is selected. */
+  /** Shown in the diagram's side panel when the component is selected. */
   detail: string;
   /** Top-left corner, relative to its group's top-left. */
   x: number;
@@ -109,7 +111,8 @@ export type DiagramEdge = {
 };
 
 export type ArchitectureDiagram = {
-  /** Shown under the diagram, and its accessible description. */
+  /** One sentence on the whole architecture: the side panel's lead at the
+   *  overview, and the canvas's accessible description. */
   caption: string;
   groups: DiagramGroup[];
   components: DiagramComponent[];
@@ -123,6 +126,8 @@ export type WorkflowProject = {
   name: string;
   /** The interactive architecture diagram. */
   diagram: ArchitectureDiagram;
+  /** The written workflow, shown in the diagram's side panel at the
+   *  overview zoom level. */
   body: WorkflowBlock[];
 };
 

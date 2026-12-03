@@ -79,6 +79,24 @@ function facingSides(from: Rect, to: Rect): [Side, Side] {
   return dy >= 0 ? ['bottom', 'top'] : ['top', 'bottom'];
 }
 
+/** The group under a canvas point, or the nearest one to it: what the viewer
+ *  is looking at once zoomed in. */
+export function groupAt(diagram: ArchitectureDiagram, x: number, y: number): DiagramGroup {
+  let nearest = diagram.groups[0];
+  let best = Infinity;
+  for (const group of diagram.groups) {
+    // Distance from the point to the box; zero when inside it.
+    const dx = Math.max(group.x - x, 0, x - (group.x + group.width));
+    const dy = Math.max(group.y - y, 0, y - (group.y + group.height));
+    const distance = Math.hypot(dx, dy);
+    if (distance < best) {
+      best = distance;
+      nearest = group;
+    }
+  }
+  return nearest;
+}
+
 /** Ids joined to `focus` by an edge, plus `focus` itself. */
 export function neighbourhood(diagram: ArchitectureDiagram, focus: string): Set<string> {
   const ids = new Set([focus]);

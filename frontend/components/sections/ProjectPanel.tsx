@@ -1,6 +1,5 @@
 import type { WorkflowProject } from '@/content/types';
 import { ArchitectureDiagram } from '@/components/ui/ArchitectureDiagram';
-import { WorkflowBody } from '@/components/ui/WorkflowBody';
 
 type ProjectPanelProps = {
   project: WorkflowProject;
@@ -39,13 +38,10 @@ export function ProjectPanel({ project, isFirst = false }: ProjectPanelProps) {
         </svg>
       </summary>
 
-      {/* The diagram needs the full width to be legible; the written
-          workflow follows it and doubles as its text alternative. */}
+      {/* The written workflow lives in the diagram's side panel, where it
+          doubles as the diagram's text alternative. */}
       <div className="mt-8">
-        <ArchitectureDiagram diagram={project.diagram} title={project.name} />
-      </div>
-      <div className="mt-10 max-w-prose">
-        <WorkflowBody blocks={project.body} />
+        <ArchitectureDiagram diagram={project.diagram} title={project.name} body={project.body} />
       </div>
     </details>
   );

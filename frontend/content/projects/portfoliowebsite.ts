@@ -18,6 +18,8 @@ export const portfoliowebsite: WorkflowProject = {
         id: 'visitor',
         label: 'Visitor',
         summary: 'A browser anywhere',
+        detail:
+          'Visitors only ever download static files, plus one API call when they use the chat. No server renders a page per request.',
         x: 0,
         y: 80,
         width: 200,
@@ -27,6 +29,8 @@ export const portfoliowebsite: WorkflowProject = {
         id: 'hosting',
         label: 'Static hosting',
         summary: 'Route 53, CloudFront and a private S3 bucket',
+        detail:
+          'Phase 1. The Next.js static export sits in a private S3 bucket and reaches visitors through CloudFront over HTTPS, with Route 53 for DNS. Storage costs are negligible and CloudFront stays inside the free tier.',
         x: 300,
         y: 0,
         width: 380,
@@ -36,6 +40,8 @@ export const portfoliowebsite: WorkflowProject = {
         id: 'chat',
         label: 'Chat backend',
         summary: 'Lambda answering from my notes with Bedrock',
+        detail:
+          'The "Interview me" chat. A Lambda pulls the most relevant passages from my notes through a Bedrock Knowledge Base on S3 Vectors, then has the model answer from them. The site is not connected to it yet.',
         x: 300,
         y: 380,
         width: 380,
@@ -46,6 +52,8 @@ export const portfoliowebsite: WorkflowProject = {
         id: 'cicd',
         label: 'CI/CD',
         summary: 'GitHub Actions verifies every build',
+        detail:
+          'Every run checks the whole site: typecheck, lint, unit tests, the static build, and Playwright end-to-end tests. The verified out/ folder is kept as an artifact and copied to S3 by hand for now.',
         x: 780,
         y: 0,
         width: 220,
@@ -55,6 +63,8 @@ export const portfoliowebsite: WorkflowProject = {
         id: 'ops',
         label: 'Provisioning & cost',
         summary: 'CloudFormation stacks and spend alerts',
+        detail:
+          'Infrastructure as code: one CloudFormation stack per service, linked through .env values rather than cross-stack outputs. AWS Budgets and Cost Anomaly Detection watch the bill.',
         x: 780,
         y: 380,
         width: 220,
